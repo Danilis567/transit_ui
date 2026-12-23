@@ -1,0 +1,53 @@
+.screen{width:1920px;height:360px;background:var(--paper);color:var(--ink);font:var(--info);font-variant-numeric:tabular-nums;letter-spacing:-.012em;white-space:nowrap;text-align:left;position:relative;overflow:hidden;padding:24px 36px}
+.screen img{width:48px;height:48px}
+.screen :is(.top,.direction,.door,.bottom,.features,.exit,.notice){display:flex;align-items:center;gap:24px}
+.screen .top{height:208px;gap:48px}
+.screen .heading{font:var(--label);height:208px}
+.screen .big{font:var(--name);letter-spacing:-.033em}
+.screen .badge{display:grid;place-items:center;border-radius:50%;width:80px;height:80px;font:var(--code);color:white;letter-spacing:-.04em}
+.screen .T1{background:var(--red);width:148px;height:148px;font:var(--line)}
+.screen .T2{background:var(--blue)}.screen .T3{background:var(--green)}.screen .T4{background:var(--yellow);color:var(--ink);border:3px solid}.screen .T5{background:var(--purple)}
+.screen .direction{border-right:3px solid #b3b7ba;padding-right:48px;font:var(--label)}
+.screen .direction div div,.screen .door div div{font:var(--sign);letter-spacing:-.025em}
+.screen .clock{margin-left:auto;text-align:right;font:var(--time);font-variant-numeric:tabular-nums}
+.screen .clock div{font:var(--temperature);color:var(--muted)}
+.screen .rail{display:flex;text-align:center;padding-top:44px}
+.screen .rail>div{position:relative;width:20%}
+.screen .rail>div:not(:last-child):before{content:"";position:absolute;left:50%;width:100%;height:12px;top:-28px;background:var(--red)}
+.screen .rail .past{color:#60656a}
+.screen .rail>div.past:before{background:repeating-linear-gradient(90deg,#84898d 0 12px,transparent 12px 19px)}
+.screen .rail i{position:absolute;top:-38px;left:calc(50% - 16px);height:32px;width:32px;border:7px solid var(--red);background:var(--paper);border-radius:50%;z-index:1}
+.screen .rail .past i{border-color:#84898d}
+.screen .current{color:var(--red);font-weight:760}
+.screen .current i{background:var(--red);box-shadow:0 0 0 5px var(--paper),0 0 0 12px var(--red);animation:station-mark 320ms ease-out}
+@keyframes station-mark{from{transform:scale(.76)}to{transform:scale(1)}}
+.screen .door,.screen .exit{margin-left:auto;padding:16px 40px;background:var(--yellow);font:var(--label);border-radius:8px}
+.screen .door img,.screen .exit img,.screen .notice img{width:72px;height:72px}
+.screen .exit{background:var(--ink);color:white;font:var(--sign);padding:32px 56px}
+.screen .exit img{filter:invert(1)}
+.screen .bottom{margin-top:6px;border-top:3px solid #aeb4b6;padding-top:15px;gap:20px}
+.screen .features{margin-left:auto;gap:40px}
+.screen.terminal .features{gap:16px}
+.screen .notice{margin:-24px -36px 0;padding:24px 36px;background:var(--yellow);font:var(--sign);line-height:72px}
+.screen .notice div{margin-left:auto;font:var(--info)}
+.screen.iptal .notice{background:var(--red);color:white}
+.screen.anons .notice{background:var(--blue);color:white}
+.screen .message{height:240px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding-bottom:18px}.screen .message .big{font:var(--alert);letter-spacing:-.027em}
+@media(prefers-reduced-motion:reduce){.screen .current i{animation:none}}
+.screen .detail{overflow:hidden}.screen .detail span{display:inline-block}.screen .badge,.screen .clock div,.screen .notice div{font-variant-numeric:tabular-nums}
+
+.screen.seyir .big{font:var(--next);letter-spacing:-.03em}
+.screen .heading>div:first-child,.screen .direction>div{color:var(--muted);letter-spacing:.045em;text-transform:uppercase}
+.screen .direction div div{color:var(--ink);text-transform:none}
+.screen .door>div{font-weight:560}
+.screen .notice,.screen .exit{letter-spacing:-.022em}
+.screen .notice div{font:var(--code);font-weight:590;letter-spacing:-.015em}
+.screen .detail{font:var(--detail);letter-spacing:0}
+.screen .features{font-family:Inter;font-weight:650;letter-spacing:-.035em}
+
+.screen .notice .badge{width:72px;height:72px;font:710 36px/1 Inter;letter-spacing:0;box-shadow:0 0 0 4px white inset}
+.screen.ariza .notice .badge{box-shadow:none}
+.screen .notice .badge+svg,.screen .notice .badge+img{margin-left:16px}
+
+.screen.iptal .message{padding-bottom:16px}
+

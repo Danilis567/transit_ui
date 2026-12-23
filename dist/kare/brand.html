@@ -1,0 +1,497 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gökdere Ulaşım · Marka kılavuzu</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(assets/inter-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0100-024F}
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#101215;font:16px/1.45 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;--pad:5vw}header,footer,.row,nav,.lock,article>div,.swatches{display:flex;align-items:center}header,footer,.row,article>div{justify-content:space-between}header,footer{background:#101215;color:white;padding:19px var(--pad)}header b,.lock{display:flex;align-items:center;gap:16px}header img,footer img,.inverse{filter:invert(1)}nav{gap:2.6vw;font-size:14px}a{color:inherit;text-underline-offset:5px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+main{position:relative;overflow:hidden;height:32vw;display:flex;align-items:center;padding:0 var(--pad);border-bottom:1px solid}main svg{position:absolute;right:0;top:0;width:53%;height:100%}.lock{gap:2.1vw}.lock img{width:12vw}h1{font-size:6.6vw;line-height:.94;letter-spacing:-.065em;margin:0;font-weight:750}.caption{position:absolute;bottom:2vw;font-size:14px;font-weight:550}
+section{margin:0 var(--pad);padding:44px 0 64px;border-bottom:2px solid}.row{margin-bottom:26px;gap:16px;flex-wrap:wrap}h2{font-size:clamp(30px,3.3vw,70px);line-height:1.1;letter-spacing:-.055em;margin:0}small{font-size:14px;color:#4c5153}h2 small{vertical-align:top;margin-right:18px;letter-spacing:0}button,select{background:transparent;color:inherit;font:inherit;font-weight:550;cursor:pointer;border:1px solid;padding:8px 15px;border-radius:30px}button[aria-pressed=true],button:hover{background:#101215;color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw}.stage{background:#e7e9e6;height:17vw;min-height:180px;justify-content:center;position:relative}.stage img:first-child{width:max(9vw,100px)}.stage img+img{position:absolute;bottom:18px;right:18px}.stage span{position:absolute;top:16px;left:18px;font-size:13px;font-weight:650}h3{font-size:24px;letter-spacing:-.04em;margin:18px 0 6px}p{margin:6px 0 18px;max-width:65ch}article p{max-width:36ch;color:#484d50}.swatches{gap:12px}.swatches>div{flex:1;padding:24px 1.5vw;font-weight:600}.badge{display:grid;place-items:center;border-radius:50%;width:6.8vw;height:6.8vw;font-size:3vw;letter-spacing:-.05em;background:#f7f8f5;margin-bottom:38px;font-weight:750}.spec{font-size:132px;letter-spacing:-.04em;line-height:160px;font-weight:750;overflow:auto}.icons{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.icons a{background:#e7e9e6;text-align:center;padding:32px 0 20px;font-size:14px;text-decoration:none}.icons img{display:block;margin:0 auto 24px;width:54px}.icons a:hover{background:#dbdfdc}footer{flex-wrap:wrap;gap:20px;font-size:14px}details{margin-top:24px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+@media(max-width:760px){header{flex-wrap:wrap;gap:12px}nav{gap:15px}main{height:47vw}.caption{font-size:10px}.grid{grid-template-columns:1fr;gap:24px}.swatches{gap:3px}.swatches>div{font-size:11px;padding:14px 1vw}.badge{width:13vw;height:13vw;font-size:5vw}.icons{grid-template-columns:repeat(2,1fr)}section{padding:30px 0}.spec{font-size:15vw}}
+article:nth-child(2) .stage{background:#101215;color:white}article:nth-child(2) img{filter:invert(1)}h1{font-size:6.1vw}@font-face{font-family:"Public Sans";src:url(assets/public-sans-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:"Public Sans";src:url(assets/public-sans-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0100-024F}
+.spec,#yazi strong{font-family:"Public Sans";font-weight:680;letter-spacing:-.033em}pre{overflow:auto;white-space:pre}.note{overflow:auto;padding:20px 0}.note p{max-width:82ch}table{border-collapse:collapse;margin:20px 0}td,th{border:1px solid #aaa;padding:8px}.swatches>div{background:#e7e9e6!important;color:#101215!important}.swatches>div:nth-child(4) span{border:3px solid #101215}</style>
+<header><b><img class="mark" width="28" src="assets/gokdere.svg" alt="">Marka kılavuzu</b><nav><a href="#logo">Logo</a><a href="#hat">Hat renkleri</a><a href="#yazi">Tipografi</a><a href="#ikon">Simgeler</a></nav></header>
+<main><div class="lock"><img class="mark" src="assets/gokdere.svg" alt=""><h1>Gökdere<br>Ulaşım</h1></div><div class="caption">Tramvay ağı &nbsp; / &nbsp; Görsel kimlik önerisi</div><svg viewBox="0 0 640 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="map"></svg></main>
+<section id="logo"><div class="row"><h2><small>01</small>Amblem</h2><label>Güncel amblemin zemini &nbsp; <select id="bg"><option value="-1">Açık</option><option value="-2">Koyu</option></select></label></div><div class="grid" id="logos"></div></section>
+<section id="hat"><div class="row"><h2><small>02</small>Hat renkleri</h2><label>Renk algısı &nbsp; <select id="sim"><option value="renk">Olağan görünüm</option><option value="protan">Protanopi</option><option value="deutan">Döteranopi</option><option value="tritan">Tritanopi</option></select></label></div><div class="swatches"></div><p>Her hattın sabit bir kodu var. Renk algısı değiştiğinde de yolcu, daire içindeki harf ve rakamla hattı tanıyabilir.</p><small>Renk değerleri özgün paleti gösterir. Benzetim yalnızca bu bölümdeki örnekleri etkiler.</small></section>
+<section id="yazi"><div class="row"><h2><small>03</small>Tipografi</h2><b>Public Sans + Inter</b></div><div class="spec">Çınarönü</div><div class="row"><strong style="font-size:clamp(22px,3vw,64px)">Çç Ğğ Iı İi Öö Şş Üü</strong><b style="font-size:clamp(22px,3vw,64px)">08.16 &nbsp; 19.42 &nbsp; 23 °C</b></div><p>Durak adları ve yolcu mesajları Public Sans ile yazılır. Durak adlarında 132 px kullanılır. Yazı ağırlığı seyirde 620, durakta 680 olur. Inter, işletme adında ve hat kodlarında kullanılır. Saat ve sıcaklıkta Inter’in eş genişlikli rakamları seçilir.</p></section>
+<section id="ikon"><div class="row"><h2><small>04</small>Simgeler</h2><small>24 × 24 ızgara · 2 birim çizgi · Yuvarlak uçlar</small></div><div class="icons"></div><p>Bir simgeye tıklayarak SVG dosyasını indirin.</p></section>
+<section id="belge"><h2><small>05</small>Tasarım notları</h2><details><summary>Gökdere Ulaşım · Boyut kuralları</summary><a download href="docs/boyut-kurallari.md">Belgeyi indir ↓</a><div class="note"><p>Tuval 1920 × 360 piksel, oran 16∶3. Dört kenarda 24 piksel bırakınca 1872 × 312 piksel kalır. Her durumda en çok altı bilgi grubu kullanın. Tuvali yeniden akıtmayın. İnceleme sayfasındaki yakınlaştırma bu değerleri değiştirmez.</p>
+<h3>Okuma mesafesi</h3>
+<p>Fiziksel panel ölçüsü bilinmediğinden örnek hesapta etkin genişliği 960 mm aldık. Piksel adımı 960 / 1920 = 0,5 mm olur. Tasarım hedefi olarak ana bilgi için 6 metrede, ikincil bilgi için 3 metrede en az 20 yay dakikası seçtik. Bu bir saha ölçümü değildir.</p>
+<p>Gerekli büyük harf yüksekliği = 2 × mesafe (mm) × tan(10 × π / 10800) / piksel adımı (mm). Yukarı yuvarlandığında 6 metrede 70 px, 3 metrede 35 px, 1 metrede 12 px gerekir. Durak adında ayrıca 96 px alt sınırı geçerlidir. Gerçek genişlik 699 mm altındaysa 96 px büyük harf 6 metrede bu açıyı karşılamaz. Gerçek panelde parlama ve eğik bakış altında sınayın.</p>
+<h3>Public Sans ve Inter</h3>
+<table>
+<thead>
+<tr>
+<th>Bilgi</th>
+<th>Aile</th>
+<th>Boyut / satır</th>
+<th>Ağırlık</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sonraki durak adı</td>
+<td>Public Sans</td>
+<td>132 / 150 px</td>
+<td>620</td>
+</tr>
+<tr>
+<td>Durak adı</td>
+<td>Public Sans</td>
+<td>132 / 160 px</td>
+<td>680</td>
+</tr>
+<tr>
+<td>Uyarı başlığı</td>
+<td>Public Sans</td>
+<td>118 / 134 px</td>
+<td>670</td>
+</tr>
+<tr>
+<td>Uyarı açıklaması</td>
+<td>Public Sans</td>
+<td>58 / 72 px</td>
+<td>630</td>
+</tr>
+<tr>
+<td>Yön ve kapı uyarısı</td>
+<td>Public Sans</td>
+<td>58 / 80 px</td>
+<td>690</td>
+</tr>
+<tr>
+<td>Şema ve aktarma</td>
+<td>Public Sans</td>
+<td>44 / 60 px</td>
+<td>590, etkin durak 760</td>
+</tr>
+<tr>
+<td>Yardımcı etiket</td>
+<td>Public Sans</td>
+<td>36 / 52 px</td>
+<td>650, kapıda 560</td>
+</tr>
+<tr>
+<td>Saat ve sıcaklık</td>
+<td>Inter</td>
+<td>58 / 80 ve 44 / 60 px</td>
+<td>660 ve 560</td>
+</tr>
+<tr>
+<td>Ana hat ve aktarma kodları</td>
+<td>Inter</td>
+<td>72 / 96 ve 44 / 60 px</td>
+<td>750 ve 710</td>
+</tr>
+</tbody></table>
+<p>Türkçe dil etiketini ve her iki ailenin Latin ile genişletilmiş Latin dosyalarını kullanın. Saat, sıcaklık ve hat kodlarında eş genişlikli rakamları açın. Durak adlarını doğal yazımıyla koruyun. Üst etiketlerde Türkçe büyük harf dönüşümü uygulayın. Uzun adlarda önce komşu alanı boşaltın. Harfleri yatay sıkıştırmayın.</p>
+<p>Amblem ve yedi simge 24 birimlik ortak kareye uyuyor. Ekranda simgeler 48 px, kapı ve arıza simgeleri 72 px olmalı.</p>
+<h3>Tipografi ölçümü</h3>
+<p>Edge üzerinde seyirde M ve H 96 px, diğer durak adlarında 96 px ölçüldü. 132 px boyutta İ noktası tabanın 123 px üstüne, ğ harfi 23 px altına uzanıyor. Saatte on rakamın her biri 36,97 px genişliğinde. Yedi durumun görüntüsünde başlıklar, Türkçe işaretler ve şema ayrı ayrı kontrol edildi.</p>
+<p>Uyarı bandında T1 kodu 36 px, rozet çapı 72 px olur.</p>
+</div></details><details><summary>Gökdere Ulaşım · Ekran denetimi</summary><a download href="docs/denetim.md">Belgeyi indir ↓</a><div class="note"><p>Microsoft Edge, 1920 × 360 CSS piksel, piksel oranı 1. Yerel Public Sans ve Inter dosyaları yüklendikten sonra hareket azaltma tercihi açıkken her durum ayrı PNG olarak kaydedildi. Araç üzerindeki parlama ve gerçek görüş mesafesi fiziksel olarak sınanmadı.</p>
+<h3>Birinci tur</h3>
+<p>Geçilen durakların kesikli çizgisi açık zeminde 2,81 kat kontrast verdi. Anonsta İskele adının İ noktası ile mavi bandın arasındaki boşluk dardı. İki bulgu da arayüz tasarımına iletildi.</p>
+<h3>İkinci tur</h3>
+<p>Geçmiş durakların çizgisi ve halkası #84898D tonuna koyulaştırıldı. Kontrast 3,31 kata çıktı. Uyarı başlıkları ve açıklamalar birlikte ortalandı.</p>
+<table>
+<thead>
+<tr>
+<th>Görüntü</th>
+<th align="right">En küçük yazı</th>
+<th>Görsel kontrol</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>seyir.png</td>
+<td align="right">36 px</td>
+<td>Beş durak, kesikli geçmiş, çift halkalı etkin düğüm, saat ve derece</td>
+</tr>
+<tr>
+<td>sol.png</td>
+<td align="right">36 px</td>
+<td>Sol ok, solda açıldığına dair yazı, T2 ve T4</td>
+</tr>
+<tr>
+<td>sag.png</td>
+<td align="right">36 px</td>
+<td>Sağ ok, sağda açıldığına dair yazı, T3 ve T5</td>
+</tr>
+<tr>
+<td>terminal.png</td>
+<td align="right">36 px</td>
+<td>Son durak ve iniş çağrısı, T2 ve T3, onaylı amblem</td>
+</tr>
+<tr>
+<td>ariza.png</td>
+<td align="right">36 px</td>
+<td>Üçgen işaret, sarı bant ve bekleme talimatı</td>
+</tr>
+<tr>
+<td>iptal.png</td>
+<td align="right">36 px</td>
+<td>İptal işareti, kırmızı bant ve sonraki sefer bilgisi</td>
+</tr>
+<tr>
+<td>anons.png</td>
+<td align="right">36 px</td>
+<td>Bilgi işareti, mavi bant ve alternatif iniş durağı</td>
+</tr>
+</tbody></table>
+<p>Yedi görselin her biri 1920 × 360 piksel. Ana metin seyirde 132 px ve 620 ağırlığında, durakta ve terminalde 132 px ve 680 ağırlığında. Üç uyarı başlığı 118 px ve 670 ağırlığında. Ana ve ikincil metinlerle simgeler 24 px güvenli alan içinde. Uyarı bantlarının zeminleri kenarlara kadar uzanır. Durak bağlantı çizgileri yan sütuna bilinçli olarak taşar. Mevcut metinlerde kırpılma görülmedi.</p>
+<h3>Renk ve marka</h3>
+<p>Koyu metnin açık zeminde kontrastı 17,60 kat. Geçmiş durak metinleri 5,52 ve etkin kırmızı metin 5,21 kat. Hat kodlarında olağan görünümde en düşük değer 4,99 kat. Sarı T4 çevresinde 3 px koyu çizgi var. Yön işaretleri 72 px, erişim işaretleri 48 px.</p>
+<p>Marka paletinin protanopi, döteranopi ve tritanopi benzetimleri renk-testleri.md belgesindedir. En düşük kod kontrastı 4,56 kat. Tritanopide birbirine yaklaşan T2 ve T3 terminalde yan yana bulunduğundan harf ve rakamlar özellikle kontrol edildi. Her uyarıda bant rengine ek olarak farklı bir işaret ve açık metin bulunur.</p>
+<h3>Tipografi ölçümü</h3>
+<p>Edge üzerinde seyirde M ve H 96 px, diğer durak adlarında 96 px ölçüldü. 132 px boyutta İ noktası tabanın 123 px üstüne, ğ harfi 23 px altına uzanıyor. Saatte on rakamın her biri 36,97 px genişliğinde. Yedi durumun görüntüsünde başlıklar, Türkçe işaretler ve şema ayrı ayrı kontrol edildi.</p>
+<h3>Uyarılarda dikey hizalama</h3>
+<p>120 px renkli bantta simgelerin üstünde ve altında 24 px boşluk bulunur. Bandın altında 240 px açık alan kalır. Görünür metnin üst ve alt boşlukları arızada 28 ve 28 px, iptalde 29 ve 29 px, anonsta 28 ve 28 px ölçüldü. Ölçümler bu üç sabit metne aittir.</p>
+</div></details><details><summary>Gökdere Ulaşım · Kapı üstü ekran durumları</summary><a download href="docs/durumlar.md">Belgeyi indir ↓</a><div class="note"><p>Yolcu önce bulunduğu yeri veya yapacağı işi, ardından yönü ve bağlantıları okumalı. Dört yerleşimden yedi bağımsız görüntü üretilir. Galerideki notlar, büyütme araçları ve sayfa başlıkları araç ekranına girmez.</p>
+<h3>Ortak ölçüler</h3>
+<p>Tuval 1920 × 360 px. Her kenarda 24 px bırakılır. İçerik alanı 1872 × 312 px kalır. İnceleme için bütün tuval orantılı ölçeklenebilir. Yazı ve işaretler kendi konumlarını korur. Şemalar yerleşim kararlarını gösterir, ölçekli değildir.</p>
+<p><a href="boyut-kurallari.md">Boyut kuralları</a> uyarınca ana metinlerde Public Sans, sayısal göstergelerde Inter kullanılır. Kapı ve arıza işaretleri 72 px, diğer simgeler 48 px genişliktedir. <a href="renk-testleri.md">Hat kodları</a> renk değişse de görünür kalır.</p>
+<h3>1 · Seyir</h3>
+<p>Öncelik sırasıyla sonraki durak, hat ve yön, kısa güzergâh, saat ve sıcaklıktır. Beş bilgi grubu vardır.</p>
+<pre><code class="language-text">A   ┌───────────┬───────────────────────────────┬─────────┐
+    │ Hat       │ Sonraki durak                 │ Saat    │
+    │ Yön       │ DURAK ADI                     │ Sıcaklık│
+    ├───────────┴───────────────────────────────┴─────────┤
+    │   Geçilen ····· ◎ Etkin ━━━ ○ Sonraki ━━━ ○ İleri │
+    └─────────────────────────────────────────────────────┘
+
+B   ┌───────────────────────────────┬─────────────────────┐
+    │ Sonraki durak                 │ Hat ve yön          │
+    │ DURAK ADI                     │ ··· ◎ ━ ○ ━ ○       │
+    │ Saat ve sıcaklık              │ Kısa şema           │
+    └───────────────────────────────┴─────────────────────┘
+
+C   ┌─────────────────────────────────────────────────────┐
+    │ Geçilen ··· ◎ Etkin ━━━ ○ Sonraki ━━━ ○ İleri      │
+    ├─────────────────────────────┬───────────────────────┤
+    │ Sonraki durak · DURAK ADI   │ Hat, yön, saat, ısı   │
+    └─────────────────────────────┴───────────────────────┘
+</code></pre>
+<p><strong>A seçildi.</strong> Alt sıranın tamamı yatay güzergâha ayrılır. B seçeneğinde durak adları sıkışır. C seçeneğinde şema, uzaktan önce okunması gereken durak adının önüne geçer.</p>
+<p>Geçilen bölümün çizgisi ve düğümleri solar. Seyirde etkin halka, büyük başlıkta yazan yaklaşılmakta olan durağı gösterir. İlerideki duraklar daha küçük halkalarla ayrılır. Bütün adlar yatay okunur. Etkin durak, hareket kapalıyken de ayırt edilir.</p>
+<h3>2 · Durakta</h3>
+<p>Sol ve sağ kapı için iki ayrı görüntü vardır. Dört temel grup durak adı, kapı yönü, aktarmalar ve erişim olanaklarıdır. Hat ve yön birlikte beşinci grup olabilir.</p>
+<pre><code class="language-text">A   ┌─────────────┬───────────────────────────────────────┐
+    │ Kapı yönü   │ DURAK ADI                             │
+    │ Ok ve yazı  │ Aktarmalar             Erişim         │
+    └─────────────┴───────────────────────────────────────┘
+
+B   ┌─────────────────────────────────┬───────────────────┐
+    │ DURAK ADI                       │ Kapı oku ve yönü  │
+    ├─────────────────────────────────┴───────────────────┤
+    │ Aktarma ve hat kodları             Erişim simgeleri │
+    └─────────────────────────────────────────────────────┘
+
+C   ┌─────────────────────────────────────────────────────┐
+    │                  DURAK ADI                          │
+    ├───────────────┬───────────────────────┬─────────────┤
+    │ Aktarmalar    │ Kapı oku ve yönü      │ Erişim      │
+    └───────────────┴───────────────────────┴─────────────┘
+</code></pre>
+<p><strong>B seçildi.</strong> Yolcu soldan başlayarak durağı doğrular, hemen yanında çıkış yönünü görür. C seçeneğinde kapı uyarısı ikincil bilgilerle yarışır. Sol ve sağ örneklerinde uyarının yeri sabittir. Yön, ekrana bakan yolcuya göre ok ve “Sol” veya “Sağ” sözcüğüyle belirtilir. Tekerlekli sandalye, bisiklet ve bebek arabası ayrı işaretlerle tek grup oluşturur.</p>
+<h3>3 · Son durak</h3>
+<p>Durak adı, iniş talimatı ve aktarma bilgisi üç temel gruptur. Hattın kimliği korunabilir. İleriye uzanan çizgi veya sonraki durak gösterilmez.</p>
+<pre><code class="language-text">A   ┌─────────────────────────────────────────────────────┐
+    │ Son durak, lütfen inin                             │
+    ├──────────────────────────────┬──────────────────────┤
+    │ DURAK ADI                    │ Aktarmalar           │
+    └──────────────────────────────┴──────────────────────┘
+
+B   ┌──────────────┬────────────────────┬─────────────────┐
+    │ Aktarmalar   │ DURAK ADI          │ Son durak,      │
+    │ Hat kodları  │                    │ lütfen inin     │
+    └──────────────┴────────────────────┴─────────────────┘
+
+C   ┌───────────────────────────────┬─────────────────────┐
+    │ DURAK ADI                     │ Son durak,          │
+    │                               │ lütfen inin         │
+    ├───────────────────────────────┴─────────────────────┤
+    │ Aktarma ve hat kodları                              │
+    └─────────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>C seçildi.</strong> Durak adı ve “Son durak, lütfen inin” aynı bakışta okunur. Alt sırada aktarmalara yer kalır. B seçeneğinde yolcu önce bağlantı seçeneklerini görür.</p>
+<h3>4 · Arıza, iptal ve anons</h3>
+<p>Üç ayrı görüntüde aynı okuma sırası korunur. Bantta hat rozeti, olayın kapsamı ve yön gösterilir. Ana satır yolcuya yapacağı işlemi, alt satır ise ek bilgiyi verir. Saat, sıcaklık ve durak şeması kaldırılır.</p>
+<pre><code class="language-text">A   ┌─────────────────────────────────────────────────────┐
+    │ Renkli bant · Hat, olayın kapsamı ve yön           │
+    ├─────────────────────────────────────────────────────┤
+    │ ANA MESAJ                                           │
+    │ İşlemi destekleyen bilgi                             │
+    └─────────────────────────────────────────────────────┘
+
+B   ┌──────────────┬──────────────────────────────────────┐
+    │ Olay türü    │ ANA MESAJ                            │
+    │ Simge        │ Yapılacak işlem                      │
+    └──────────────┴──────────────────────────────────────┘
+
+C   ┌─────────────────────────────────────────────────────┐
+    │ ANA MESAJ                                           │
+    ├───────────────────────────────┬─────────────────────┤
+    │ Olay türü ve hat              │ Yapılacak işlem     │
+    └───────────────────────────────┴─────────────────────┘
+</code></pre>
+<p><strong>A seçildi.</strong> Üst bant olağan akışın değiştiğini duyurur. B seçeneğindeki yan sütunun kapladığı yer ana mesaja kalır. Olay türü bantta yazıyla belirtilir. Arızada seferin durduğu, iptalde hangi seferin etkilendiği ve anonsta yolcudan beklenen davranış açıkça yazılır.</p>
+<h3>Hareket ve denetim</h3>
+<p>Ekranlar kendi kendine değişmez. Etkin halka vurgusu için 320 ms yeterlidir. Uzun metinde önce komşu alan boşaltılır. Gerekirse yalnızca taşan satır kaydırılır. 200–400 ms, kaydırmanın hızlanma ve yavaşlama aralığıdır. Bir cümle bu sürede geçirilmez. Kritik yön ve iniş talimatları sabit kalır.</p>
+<p>Her görüntüde ilk ve son harf, Türkçe aksanlar, hat kodları ve dış boşluklar kontrol edilir. Sol ve sağ oklar yazılarıyla eşleştirilir. Geçilen duraklar, etkin halka ve gelecek duraklar renk olmadan da ayırt edilebilmelidir.</p>
+<p>Sahil Caddesi ve 400 metrelik yürüyüş, kurgusal kent için örnek verilerdir. İptal yalnızca bu seferi, teknik arıza yalnızca bu aracı etkiler.</p>
+</div></details><details><summary>Gökdere Ulaşım simgeleri</summary><a download href="docs/ikonlar.md">Belgeyi indir ↓</a><div class="note"><p>Yedi işaret de 24 × 24 birimlik kareye oturur. Çizgi kalınlığı 2 birimdir. Yuvarlak uçlar ve köşeler, amblemin yumuşak dönüşlerini tekrarlar. Simgeler şeffaf zeminlidir. Dosyalardaki Türkçe başlıklar simgenin anlamını belirtir.</p>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>İşlev</th>
+<th>Ayırt edici biçim</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>aktarma.svg</td>
+<td>Aktarma</td>
+<td>Karşılıklı iki ok</td>
+</tr>
+<tr>
+<td>sandalye.svg</td>
+<td>Tekerlekli sandalye</td>
+<td>Açık çember ve oturan yolcu</td>
+</tr>
+<tr>
+<td>bisiklet.svg</td>
+<td>Bisiklet</td>
+<td>İki tekerlek ve eğilen sürücü</td>
+</tr>
+<tr>
+<td>bebek.svg</td>
+<td>Bebek arabası</td>
+<td>Körük ve iki küçük tekerlek</td>
+</tr>
+<tr>
+<td>sol.svg</td>
+<td>Sol kapı</td>
+<td>Çerçeveden sola çıkan ok</td>
+</tr>
+<tr>
+<td>sag.svg</td>
+<td>Sağ kapı</td>
+<td>Çerçeveden sağa çıkan ok</td>
+</tr>
+<tr>
+<td>ariza.svg</td>
+<td>Arıza</td>
+<td>Üçgen içinde ünlem</td>
+</tr>
+</tbody></table>
+<p>Kapı yönü yolcunun ekrana bakışına göre belirtilir. Yönü yazıyla da verin. Arıza simgesinin yanına arızanın yolcu üzerindeki etkisini yazın. Hat rengi üzerinde hat koduyla aynı açık veya koyu tonu kullanın. Hat kodlarıyla karışmaması için simgeleri daire içine almayın.</p>
+<p>24 piksel, küçük boyut denetimi içindir. Araç ekranındaki gösterim için boyut kuralları geçerlidir. Çizgi ve boşlukların oranını korumak için yalnızca eşit ölçekleme uygulayın.</p>
+</div></details><details><summary>Gökdere Ulaşım · İşaret araştırması</summary><a download href="docs/logo-analiz.md">Belgeyi indir ↓</a><div class="note"><p>Gökdere, adını içinden geçen dereden alan kurgusal bir kent. Gökdere Ulaşım, kentin tramvay ağını işleten kuruluş.</p>
+<h3>İstanbul</h3>
+<p><a href="https://www.metro.istanbul/Content/assets/uploaded/genel_katalog_2023.pdf">Metro İstanbul kurumsal kataloğunda</a> lacivert ve kırmızı geometrik M, yatay kurum adının solunda yer alır. <a href="https://commons.wikimedia.org/wiki/Istanbul_transportation_symbols">Kentteki ulaşım simgeleri</a> arasında kırmızı M’yi çevreleyen mavi çerçeveli istasyon işareti de bulunur. İki kullanım ayrı değerlendirilmelidir.</p>
+<p>Giriş tabelasında çerçeve, harfi karmaşık sokak görüntüsünden ayırır. Kurumsal imzada ise harfin eğik gövdeleri ve renk ayrımı dikkat çeker. Renkler tek tona indirildiğinde bitişik yüzeyler birleşebilir. Küçük ölçekte sözcüklerin ayrıntısı önce kaybolur. Peron levhasına uyarlarken işletme imzasını kenarda tutmak ve durak adının yatay okuma alanını korumak gerekir.</p>
+<h3>Moskova</h3>
+<p><a href="https://www.artlebedev.com/metro/logo/">Artemiy Lebedev Stüdyosunun 2014 çalışmasında</a> giriş işareti tek kırmızı M üzerinden standartlaştırılır. Simetrik eğimler, derin orta çentik ve iki yana uzanan kısa ayaklar güçlü bir dış sınır oluşturur. Tek renkli biçim aydınlatmalı giriş tabelasına kolayca taşınır. Uzaktan iki tepe seçilir. Küçük ölçekte ilk kayıp ayak uçlarında ve iç köşelerdedir. Peronda bu kadar baskın bir simgeyi her durak adının önüne koymak yön bilgisini geri plana itebilir.</p>
+<p>Peronla ilgili çıkarımlar Gökdere için tasarım önerileridir. İki işletmenin resmî yerleşim standartları olarak yorumlanmamalıdır.</p>
+<h3>Geçit · Seçilen ikinci işaret</h3>
+<p>Daire kent sınırını, içinden geçen boşluk Gökdere’yi temsil eder. İlk çizimdeki çapraz eksen ve iki parçalı siluet korunur. Yeni çizimde su yolunun köşeleri yumuşar. Ortadaki yatay bölüm tramvay güzergâhının düz kesitini çağrıştırır.</p>
+<h3>Uygulama</h3>
+<p>24 × 24 birimlik kare içinde, merkezde 4 birim açık kanal bırakılır. Amblemin çevresinde en az 4 birim boşluk korunur. 24 pikselde yalnızca amblem kullanılır. Peron levhasında kurum adı Inter ile yazılır. Hat kodlarıyla karışmaması için işaret ayrı bir daireye alınmaz. Açık yüzey ve T4 üzerinde siyah, koyu yüzey ve diğer hat renklerinde beyaz kullanılır.</p>
+</div></details><details><summary>Görsel referanslar</summary><a download href="docs/ref-analiz.md">Belgeyi indir ↓</a><div class="note"><p>Dosyalar ref klasöründedir. Görseller durağan olduğu için hareket sütununda yalnızca görselin ima ettiği yön veya ritim yorumlandı. Hiçbir geçiş süresi fotoğraflardan çıkarılamaz.</p>
+<table>
+<thead>
+<tr>
+<th>Görsel</th>
+<th>Renk ve ızgara</th>
+<th>Ağırlık ve ikon</th>
+<th>Durak şeması ve hareket izlenimi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ref1.png</td>
+<td>Siyah ve beyaz modüller, sarı kart ve dar oluklar</td>
+<td>Kalın sola dayalı grotesk, daire içinde kod ve çapraz ok</td>
+<td>Ad altında tek sıra bağlantı. Tekrarlanan oklar bakışı yönlendiriyor.</td>
+</tr>
+<tr>
+<td>ref2.png</td>
+<td>Metal yüzeyde siyah yatay başlık, altında üç pano</td>
+<td>Beyaz kalın başlık, büyük ok ve iki sıra rozet</td>
+<td>Harita ve yön listesi ayrı. Oklar bakışı iki kola ayırıyor.</td>
+</tr>
+<tr>
+<td>ref3.png</td>
+<td>İki koyu dikey yüzey, renkli paralel çizgiler</td>
+<td>Kalın başlık, eş çaplı harf diskleri</td>
+<td>Seçim ızgarası ile kıvrılan güzergâh eşleşiyor. Paralel dönüş akış hissi veriyor.</td>
+</tr>
+<tr>
+<td>ref4.png</td>
+<td>Siyah zemin, üstte geniş yazı alanı, altta dört sıra renk</td>
+<td>Çok iri sıkı grotesk, ortalanmış glifler</td>
+<td>Ağ yerine kod alfabesi. Tekrar düzenli bir okuma ritmi kuruyor.</td>
+</tr>
+<tr>
+<td>ref5.png</td>
+<td>Krem afişte renkli yatay hatlar ve ortalı başlık</td>
+<td>Kalın büyük harf, küçük siyah düğümler ve rozetler</td>
+<td>Yuvarlatılmış dik dönüşler, birleşme ve ayrılma. Göz çizgiyi izliyor.</td>
+</tr>
+<tr>
+<td>ref6.png</td>
+<td>Koyu levhada solda kırmızı daire, sağda iki satır ad</td>
+<td>İri beyaz numara ve güçlü ad, küçük aktarma diskleri</td>
+<td>Tek istasyon odağı. Soldan sağa, sonra alt satıra okuma.</td>
+</tr>
+<tr>
+<td>ref7.png</td>
+<td>Açık pano, eflatun omurga ve mavi çerçeve</td>
+<td>İnce çift satırlı ad, kalın süre ve kare aktarma simgesi</td>
+<td>İçi açık halkalar arasında süre. Eşit aralık yolculuğu bölümlüyor.</td>
+</tr>
+<tr>
+<td>ref8.png</td>
+<td>Koyu fonda sarı yatay eksen, eğik etiketler</td>
+<td>Beyaz belirgin ad, mavi erişim simgesi, numaralı düğüm</td>
+<td>Kesikli ve sürekli kesimler farklı evreleri çağrıştırıyor.</td>
+</tr>
+<tr>
+<td>ref9.png</td>
+<td>Beyaz ücret panosunda lacivert çatallı hat</td>
+<td>Dar dikey yazılar, dairesel sayılar ve renkli bağlantı kutuları</td>
+<td>İkinci kol alt sıraya dönüyor. Merkezdeki renk değişimi bakışı topluyor.</td>
+</tr>
+<tr>
+<td>ref10.png</td>
+<td>Kapı üstünde açık ekran, sağdan dönen mavi hat</td>
+<td>Koyu üst bilgi, ufak kare simgeler</td>
+<td>İki sıralı rota ve sağda saat. Dönüş yönü ikinci satıra taşıyor.</td>
+</tr>
+<tr>
+<td>ref11.png</td>
+<td>Yeşil mimari bant içinde uzun, açık renkli ekran</td>
+<td>Koyu kısa yazı kümeleri, renkli işaretler</td>
+<td>Solda kimlik, ortada seyrek yatay dizi. Uzaktan ayrıntılar seçilemiyor, yatay tarama baskın.</td>
+</tr>
+<tr>
+<td>ref12.png</td>
+<td>Sıcak beyaz harita, altın çizgi ve lacivert eğik adlar</td>
+<td>Orta ağırlık, küçük renkli aktarma rozetleri</td>
+<td>Dolu duraklar ile açık aktarma halkaları ayrışıyor. Alt bağlantılar ana akışı kesmiyor.</td>
+</tr>
+</tbody></table>
+<h3>Gökdere için kararlar</h3>
+<p>Açık yüzeyde koyu ad ve kodlu renkli diskler kullanılacak. Haritalardaki eğik adlar ile ikinci satıra dönen güzergâhlar dar araç ekranına taşınmayacak. Tek yatay hat üzerinde geçmiş bölüm soluk, etkin düğüm belirgin olacak. LED etkisi için düzenli aralıklar ve küçük bölümlü işaretler yeterli. Yazı yüzeyine nokta dokusu eklenmeyecek. Hareket yalnızca etkin vurgu ve taşan metin için düşünülecek.</p>
+</div></details><details><summary>Hat renklerinin denetimi</summary><a download href="docs/renk-testleri.md">Belgeyi indir ↓</a><div class="note"><p>Açık zemin #F7F8F5 ve koyu metin #101215 arasındaki kontrast 17,60 kat. Hat kodlarında T4 için #101215, diğerleri için #FFFFFF kullanın. Sarı ile zemin arasındaki kontrast yalnızca 1,48 kat olduğundan T4 rozetine ve çizgisine 3 px koyu kontur ekleyin.</p>
+<p>Doğrusal sRGB üzerinde Machado, Oliveira ve Fernandes modelinin tam şiddet matrislerini uyguladık. Sonucu görüntülenebilir aralığa sınırlayıp sRGB&#39;ye dönüştürdük. Aşağıdaki değerler kod yazısı ile dolgu arasındaki bağıl parlaklık kontrastıdır. Her iki parlaklığa 0,05 eklenerek yüksek değer düşük değere bölündü.</p>
+<table>
+<thead>
+<tr>
+<th>Hat</th>
+<th>Dolgu</th>
+<th align="right">Olağan</th>
+<th align="right">Protanopi</th>
+<th align="right">Döteranopi</th>
+<th align="right">Tritanopi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T1</td>
+<td>#CF132D</td>
+<td align="right">5,55</td>
+<td align="right">8,17</td>
+<td align="right">4,58</td>
+<td align="right">4,86</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>#0068D0</td>
+<td align="right">5,40</td>
+<td align="right">4,69</td>
+<td align="right">5,77</td>
+<td align="right">4,56</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>#007F60</td>
+<td align="right">4,99</td>
+<td align="right">4,62</td>
+<td align="right">5,33</td>
+<td align="right">4,83</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>#FFC600</td>
+<td align="right">11,91</td>
+<td align="right">10,86</td>
+<td align="right">12,57</td>
+<td align="right">10,89</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>#531576</td>
+<td align="right">12,09</td>
+<td align="right">11,88</td>
+<td align="right">11,68</td>
+<td align="right">11,65</td>
+</tr>
+</tbody></table>
+<p>Tritanopi benzetiminde T2 (#008292) ve T3 (#008076) birbirine yaklaşıyor. Kırmızı ve yeşil de ilk iki benzetimde kahverengiye kayıyor. Her çizginin başında ve aktarma noktasında kodu gösterin. Durak durumunu ayrıca halka, dolgu ve çizgi biçimiyle ayırın. Renk örnekleri assets/renk.json dosyasında yer alır. Benzetim gerçek yolcu denemesinin yerini tutmaz.</p>
+</div></details></section><footer>Gökdere Ulaşım · Kurgusal tramvay ağı<a href="#">Başa dön ↑</a></footer>
+<script>
+const lines=[
+  {
+    "kod": "T1",
+    "yazi": "#FFFFFF",
+    "renk": "#CF132D",
+    "protan": "#584F2C",
+    "deutan": "#837625",
+    "tritan": "#E40021"
+  },
+  {
+    "kod": "T2",
+    "yazi": "#FFFFFF",
+    "renk": "#0068D0",
+    "protan": "#2373D4",
+    "deutan": "#0062CE",
+    "tritan": "#008292"
+  },
+  {
+    "kod": "T3",
+    "yazi": "#FFFFFF",
+    "renk": "#007F60",
+    "protan": "#7B755E",
+    "deutan": "#6E6B62",
+    "tritan": "#008076"
+  },
+  {
+    "kod": "T4",
+    "yazi": "#101215",
+    "renk": "#FFC600",
+    "protan": "#E0C500",
+    "deutan": "#EED41D",
+    "tritan": "#FFB2A9"
+  },
+  {
+    "kod": "T5",
+    "yazi": "#FFFFFF",
+    "renk": "#531576",
+    "protan": "#003479",
+    "deutan": "#003774",
+    "tritan": "#4E2E46"
+  }
+], $=s=>document.querySelector(s);
+lines.forEach(({kod,renk},i)=>{
+$('#bg').add(new Option(kod,i))
+let x=190-i*36,y=437-i*36;
+$('#map').innerHTML+='<path d="M'+x+' 440 V'+(y-54)+' q0 -30 22 -52 l142 -142 q22 -22 54 -22 H700" stroke="'+renk+'" stroke-width="30" fill="none"/>'
+})
+;['Gökdere Ulaşım','Koyu zemin','İlk çizim'].forEach((name,i)=>{
+let url=i===2?'assets/logo-2.svg':'assets/gokdere.svg'
+$('#logos').innerHTML+='<article><div class="stage"><img src="'+url+'" alt="'+name+'"><img src="'+url+'" alt="24 piksel"><span>'+['Güncel amblem','Beyaz uygulama','02 / Geçit'][i]+'</span></div><h3>'+name+'</h3><p>'+['İki kıyı arasındaki boşluk, kente adını veren derenin kıvrımını izler.','Tek renkli amblem, koyu hat renklerinde beyaz kullanılır.','Seçtiğiniz ikinci logonun dairesi ve çapraz geçişi yeni çizimde korundu.'][i]+'</p><a download href="'+(i===1?'assets/gokdere-beyaz.svg':url)+'">SVG indir ↓</a></article>'
+})
+$('#bg').onchange=()=>{let n=+$('#bg').value,l=lines[n];document.querySelectorAll('article:first-child .stage').forEach(d=>{d.style.background=l?.renk||(n===-2?'#101215':'#e7e9e6');d.style.color=l?.yazi||(n===-2?'white':'black');d.querySelectorAll('img').forEach(m=>m.classList.toggle('inverse',n===-2||/^#f/i.test(l?.yazi)))})}
+$('#sim').onchange=()=>$('.swatches').innerHTML=lines.map(l=>'<div style="background:'+l[$('#sim').value]+';color:'+l.yazi+'"><span class="badge" style="background:'+l[$('#sim').value]+';color:'+l.yazi+'">'+l.kod+'</span>'+l.renk+'</div>').join('')
+$('#sim').onchange()
+Object.entries({aktarma:'Aktarma',sandalye:'Tekerlekli sandalye',bisiklet:'Bisiklet',bebek:'Bebek arabası',sol:'Sol kapı',sag:'Sağ kapı',ariza:'Arıza'}).forEach(([k,v])=>$('.icons').innerHTML+='<a download href="assets/'+k+'.svg"><img alt="" src="assets/'+k+'.svg">'+v+'</a>')
+</script></html>

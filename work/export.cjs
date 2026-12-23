@@ -1,0 +1,6 @@
+const {chromium}=require('playwright-core'),fs=require('fs'),url=require('url')
+;(async()=>{const b=await chromium.launch({channel:'msedge'});const p=await b.newPage({viewport:{width:1920,height:1080}});await p.goto(url.pathToFileURL(process.cwd()+'/logo/index.html').href);await p.evaluate(()=>document.fonts.ready)
+const bounds=await p.evaluate(()=>[...document.querySelectorAll('main>*')].map(e=>Math.round(e.getBoundingClientRect().y)).concat(document.body.scrollHeight))
+console.log(bounds,await p.evaluate(()=>[document.body.scrollWidth,document.images.length,document.querySelectorAll('nav,script,button,a').length]))
+fs.writeFileSync('work/bounds.json',JSON.stringify(bounds))
+await p.screenshot({path:'work/long.png',fullPage:true});await b.close()})()

@@ -1,0 +1,4 @@
+import {marked} from 'marked'
+import fs from 'node:fs'
+let s=fs.readFileSync('brand.html','utf8').replace(/<pre>(.*?)<\/pre>/gs,(_,v)=>'<div class="note">'+marked.parse(v).replaceAll('<h2>','<h3>').replaceAll('</h2>','</h3>')+'</div>').replace('</style>','.note{overflow:auto;padding:20px 0}.note p{max-width:82ch}table{border-collapse:collapse;margin:20px 0}td,th{border:1px solid #aaa;padding:8px}.swatches>div{background:#e7e9e6!important;color:#101215!important}.swatches>div:nth-child(4) span{border:3px solid #101215}</style>').replace("background:'+l.yazi+';color:'+l[$('#sim').value]","background:'+l[$('#sim').value]+';color:'+l.yazi").replace('410-i*36','437-i*36').replace('V\'+(y-54)',"V'+(y-54)").replace('İkiyaka’nın iki noktalı İ’si','İkiyaka’nın adındaki iki İ harfi')
+fs.writeFileSync('brand.html',s)

@@ -1,0 +1,21 @@
+const {chromium}=require('playwright-core'),assert=require('assert');
+(async()=>{let b=await chromium.launch({channel:'msedge'});try{
+const p=await b.newPage({viewport:{width:1440,height:960},acceptDownloads:true});p.on('pageerror',console.error)
+await p.goto(process.argv[2]||'http://127.0.0.1:5317/');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500)
+await p.screenshot({path:'work/gallery.png',fullPage:true})
+assert.equal(await p.locator('.frame').count(),7)
+await p.locator('.frame').first().click();await p.getByText('Revizyon modu').click();await p.waitForTimeout(300)
+let rect=await p.locator('.plane').boundingBox()
+let x=rect.x+rect.width/2,y=rect.y+rect.height/2
+await p.mouse.move(x,y);await p.mouse.wheel(0,-300);await p.waitForTimeout(150)
+assert((await p.locator('.plane').boundingBox()).width>rect.width)
+await p.mouse.down();await p.mouse.move(x+50,y+20,{steps:5});await p.mouse.up();await p.waitForTimeout(100)
+let r=await p.locator('.plane').boundingBox();assert(Math.abs(r.x+r.width/2-x-50)<2)
+await p.mouse.click(x+50,y+20);await p.locator('textarea').fill('Türkçe ölçü denemesi',{timeout:3000});await p.getByText('Kaydet').click()
+console.log(await p.locator('.notes article').innerText())
+await p.screenshot({path:'work/notes.png'})
+const [d]=await Promise.all([p.waitForEvent('download'),p.getByText('revizyonlar.md indir ↓').click()])
+assert.equal(d.suggestedFilename(),'revizyonlar.md');console.log(require('fs').readFileSync(await d.path(),'utf8'))
+await p.reload();await p.locator('.mast button').click();assert.equal(await p.locator('.notes article').count(),1);await p.getByText('Sil',{exact:true}).click();await p.keyboard.press('Escape')
+await p.setViewportSize({width:390,height:844});await p.waitForTimeout(250);console.log('Mobil',await p.evaluate(()=>document.body.scrollWidth))
+}finally{await b.close()}})()

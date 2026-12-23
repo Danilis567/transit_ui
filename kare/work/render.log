@@ -1,0 +1,8 @@
+00:02.531  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:13.859  render           | Saved: 'C:\Users\Danil\Documents\Codex\2026-11-02\se\outputs\tabela\kare\arac\seyir.png'
+00:24.156  render           | Saved: 'C:\Users\Danil\Documents\Codex\2026-11-02\se\outputs\tabela\kare\arac\sol.png'
+TEST {'ok': True, 'pass': True, 'errors': [], 'warnings': ['asset lowest point z=1.69 (not resting on ground plane z=0)'], 'ground_z': 1.69, 'zfighting': [], 'floating': [], 'back_to_back': [], 'enclosed': [], 'objects': {'Panel': {'verts': 8, 'faces': 6, 'tris': 12, 'ngons': 0, 'boundary_edges': 0, 'nonmanifold_edges': 0, 'wire_edges': 0, 'loose_verts': 0, 'degenerate_faces': 0, 'zero_length_edges': 0, 'inconsistent_normals_edges': 0, 'duplicate_verts': 0, 'islands': 1, 'inside_out_islands': 0, 'scale': [1.0, 1.0, 1.0], 'materials': 2, 'uv_maps': 1, 'uv_oob_pct': 0.0, 'uv_zero_area_faces': 0, 'uv_overlap_pct': 0.0, 'uv_coverage_pct': 37.5}}}
+SCENE 131 11 (0.5400000214576721, 0.003000000026077032, 0.5400000214576721) 2768
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

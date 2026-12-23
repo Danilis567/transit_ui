@@ -1,0 +1,42 @@
+[
+  {
+    "kod": "T1",
+    "yazi": "#FFFFFF",
+    "renk": "#CF132D",
+    "protan": "#584F2C",
+    "deutan": "#837625",
+    "tritan": "#E40021"
+  },
+  {
+    "kod": "T2",
+    "yazi": "#FFFFFF",
+    "renk": "#0068D0",
+    "protan": "#2373D4",
+    "deutan": "#0062CE",
+    "tritan": "#008292"
+  },
+  {
+    "kod": "T3",
+    "yazi": "#FFFFFF",
+    "renk": "#007F60",
+    "protan": "#7B755E",
+    "deutan": "#6E6B62",
+    "tritan": "#008076"
+  },
+  {
+    "kod": "T4",
+    "yazi": "#101215",
+    "renk": "#FFC600",
+    "protan": "#E0C500",
+    "deutan": "#EED41D",
+    "tritan": "#FFB2A9"
+  },
+  {
+    "kod": "T5",
+    "yazi": "#FFFFFF",
+    "renk": "#531576",
+    "protan": "#003479",
+    "deutan": "#003774",
+    "tritan": "#4E2E46"
+  }
+]
